@@ -1,0 +1,27 @@
+@model CourseFormViewModel
+@{
+    var isEdit = Model.Id != 0;
+    var isAdmin = User.IsInRole("Admin");
+    ViewData["Title"] = isEdit ? "Cập nhật khóa học" : "Thêm khóa học";
+}
+<div class="page-heading"><div><h1 class="h3 mb-1">@(isEdit ? "Cập nhật khóa học" : "Thêm khóa học")</h1><p class="text-secondary mb-0">Chọn giảng viên phụ trách và sĩ số tối đa.</p></div></div>
+<div class="form-card">
+    <form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="mb-3"></div>
+        <div class="mb-3"><label asp-for="CourseCode" class="form-label"></label><input asp-for="CourseCode" class="form-control" /><span asp-validation-for="CourseCode"></span></div>
+        <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name"></span></div>
+        @if (isAdmin)
+        {
+            <div class="mb-3"><label asp-for="InstructorId" class="form-label"></label><select asp-for="InstructorId" asp-items="Model.Instructors" class="form-select"><option value="">-- Chọn giảng viên --</option></select><span asp-validation-for="InstructorId"></span></div>
+        }
+        else
+        {
+            <input asp-for="InstructorId" type="hidden" />
+            <div class="mb-3"><label asp-for="InstructorId" class="form-label"></label><select asp-for="InstructorId" asp-items="Model.Instructors" class="form-select" disabled></select></div>
+        }
+        <div class="mb-4"><label asp-for="Capacity" class="form-label"></label><input asp-for="Capacity" class="form-control" /><span asp-validation-for="Capacity"></span></div>
+        <button type="submit" class="btn btn-primary">@(isEdit ? "Lưu thay đổi" : "Thêm khóa học")</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+    </form>
+</div>

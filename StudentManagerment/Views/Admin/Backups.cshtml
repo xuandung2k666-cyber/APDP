@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Bản sao lưu";
+    var backups = ViewBag.Backups as List<FileInfo> ?? [];
+}
+<div class="page-heading">
+    <div><h1 class="h3 mb-1">Sao lưu dữ liệu</h1><p class="text-secondary mb-0">Tạo và tải các bản sao lưu CSV của hệ thống.</p></div>
+</div>
+<div class="form-card mb-4">
+    <form asp-action="CreateBackup" method="post">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-primary">Tạo bản sao lưu</button>
+    </form>
+</div>
+<div class="table-card p-3">
+    @if (backups.Count == 0)
+    {
+        <p class="text-secondary mb-0">Chưa có bản sao lưu.</p>
+    }
+    else
+    {
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Tệp</th><th>Thời gian</th><th>Kích thước</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var backup in backups)
+            {
+                <tr>
+                    <td>@backup.Name</td>
+                    <td>@backup.CreationTime.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@($"{backup.Length / 1024.0:0.0} KB")</td>
+                    <td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-action="DownloadBackup" asp-route-fileName="@backup.Name">Tải xuống</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>

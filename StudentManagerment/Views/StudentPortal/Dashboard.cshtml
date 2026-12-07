@@ -1,0 +1,41 @@
+@model StudentDashboardViewModel
+@{
+    ViewData["Title"] = "Bảng điều khiển";
+}
+<div class="page-heading">
+    <div><h1 class="h3 mb-1">Dashboard sinh viên</h1><p class="text-secondary mb-0">Chào mừng trở lại. Theo dõi tình trạng học tập của bạn tại đây.</p></div>
+</div>
+<div class="metric-grid">
+    <article class="metric-card"><div><span class="metric-label">Khóa học đã đăng ký</span><strong class="metric-value">@Model.JoinedCourseCount</strong><small>Đang theo học</small></div></article>
+    <article class="metric-card"><div><span class="metric-label">Bài tập</span><strong class="metric-value">@Model.AssignmentCount</strong><small>@Model.SubmittedAssignmentCount đã nộp</small></div></article>
+    <article class="metric-card"><div><span class="metric-label">Kết quả đã chấm</span><strong class="metric-value">@Model.GradedAssignmentCount</strong><small>Bài tập có điểm</small></div></article>
+    <article class="metric-card"><div><span class="metric-label">Tin nhắn chưa đọc</span><strong class="metric-value">@Model.UnreadMessageCount</strong><small>Trong hộp thư</small></div></article>
+</div>
+<div class="d-flex flex-wrap gap-2 my-4">
+    <a class="btn btn-primary" asp-controller="Courses" asp-action="MyCourses">Khóa học của tôi</a>
+    <a class="btn btn-outline-primary" asp-controller="StudentAssignments" asp-action="Index">Làm bài tập</a>
+    <a class="btn btn-outline-secondary" asp-controller="StudentPortal" asp-action="Calendar">Xem lịch</a>
+</div>
+<div class="table-card mt-4">
+    <div class="p-3 border-bottom"><h2 class="h5 mb-0">Bài tập sắp đến hạn</h2></div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Bài tập</th><th>Khóa học</th><th>Hạn nộp</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model.UpcomingAssignments)
+            {
+                <tr>
+                    <td class="fw-semibold">@item.Title</td>
+                    <td>@item.CourseName</td>
+                    <td>@item.DueDate.ToString("dd/MM/yyyy")</td>
+                    <td>@(item.SubmittedAt.HasValue ? "Đã nộp" : "Chưa nộp")</td>
+                </tr>
+            }
+            @if (Model.UpcomingAssignments.Count == 0)
+            {
+                <tr><td colspan="4" class="py-4 text-center text-secondary">Không có bài tập sắp đến hạn.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

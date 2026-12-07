@@ -1,0 +1,30 @@
+@model IEnumerable<CourseListItemViewModel>
+@{
+    ViewData["Title"] = "Khóa học của tôi";
+}
+<div class="page-heading">
+    <div><h1 class="h3 mb-1">Khóa học của tôi</h1><p class="text-secondary mb-0">Các khóa học bạn đã đăng ký.</p></div>
+    <a class="btn btn-outline-primary" asp-action="Index">Tham gia khóa học khác</a>
+</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light"><tr><th>Mã khóa học</th><th>Tên khóa học</th><th>Giảng viên</th><th>Sĩ số</th></tr></thead>
+            <tbody>
+            @foreach (var course in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@course.CourseCode</td>
+                    <td>@course.Name</td>
+                    <td>@course.InstructorName</td>
+                    <td>@course.Enrolled / @course.Capacity</td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="4" class="py-4 text-center text-secondary">Bạn chưa đăng ký khóa học nào.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

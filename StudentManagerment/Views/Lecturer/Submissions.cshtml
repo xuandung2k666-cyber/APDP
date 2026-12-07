@@ -1,0 +1,44 @@
+@model IReadOnlyList<SubmissionGradeViewModel>
+@{
+    ViewData["Title"] = "Chấm bài";
+}
+<div class="page-heading">
+    <div>
+        <h1 class="h3 mb-1">@ViewBag.AssignmentTitle</h1>
+        <p class="text-secondary mb-0">@ViewBag.CourseName - Chấm điểm bài nộp của sinh viên</p>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Assignments">Quay lại</a>
+</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light"><tr><th>Mã SV</th><th>Sinh viên</th><th>Nội dung nộp</th><th>Thời gian</th><th>Điểm & nhận xét</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@item.StudentCode</td>
+                    <td>@item.StudentName</td>
+                    <td>@item.Content</td>
+                    <td>@item.SubmittedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <form asp-action="Grade" method="post" class="d-flex align-items-center gap-2">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="assignmentId" value="@ViewBag.AssignmentId" />
+                            <input type="hidden" name="submissionId" value="@item.SubmissionId" />
+                            <input name="score" type="number" min="0" max="@item.MaxScore" step="0.1" value="@item.Score" class="form-control form-control-sm" style="width:90px" />
+                            <span>/ @item.MaxScore</span>
+                            <input name="feedback" value="@item.Feedback" class="form-control form-control-sm" style="min-width:150px" />
+                            <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="5" class="py-4 text-center text-secondary">Chưa có sinh viên nộp bài.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

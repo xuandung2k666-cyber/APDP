@@ -1,0 +1,13 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local or secret configuration
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json

@@ -1,0 +1,38 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Đăng ký";
+    Layout = "_AuthLayout";
+}
+<div class="auth-card">
+    <span class="auth-form-kicker">THAM GIA EDUCORE</span>
+    <h1>Tạo tài khoản</h1>
+    <p class="auth-description">Đăng ký tài khoản để bắt đầu sử dụng hệ thống.</p>
+    <form asp-action="Register" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+        <div class="auth-field"><label asp-for="DisplayName" class="form-label"></label><input asp-for="DisplayName" class="form-control" placeholder="Nguyễn Văn An" autocomplete="name" /><span asp-validation-for="DisplayName"></span></div>
+        <div class="auth-field"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" placeholder="name@example.com" autocomplete="email" /><span asp-validation-for="Email"></span></div>
+        <div class="auth-field"><label asp-for="DateOfBirth" class="form-label"></label><input asp-for="DateOfBirth" type="date" class="form-control" max="@DateTime.Today.ToString("yyyy-MM-dd")" /><span asp-validation-for="DateOfBirth"></span></div>
+        <div class="auth-field">
+            <label asp-for="Password" class="form-label">Mật khẩu</label>
+            <div class="password-input-wrap">
+                <input asp-for="Password" class="form-control" placeholder="Ít nhất 8 ký tự" autocomplete="new-password" />
+                <button class="password-toggle" type="button" data-password-toggle aria-label="Hiện mật khẩu" title="Hiện mật khẩu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </button>
+            </div>
+            <span asp-validation-for="Password"></span>
+        </div>
+        <div class="auth-field">
+            <label asp-for="ConfirmPassword" class="form-label"></label>
+            <div class="password-input-wrap">
+                <input asp-for="ConfirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" autocomplete="new-password" />
+                <button class="password-toggle" type="button" data-password-toggle aria-label="Hiện mật khẩu" title="Hiện mật khẩu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </button>
+            </div>
+            <span asp-validation-for="ConfirmPassword"></span>
+        </div>
+        <button type="submit" class="btn btn-primary auth-submit">Đăng ký tài khoản <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">Đã có tài khoản? <a asp-action="Login">Đăng nhập</a></p>
+</div>

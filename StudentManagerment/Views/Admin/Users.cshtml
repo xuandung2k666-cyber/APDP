@@ -1,0 +1,48 @@
+@model IEnumerable<StudentManagerment.Models.User>
+@{
+    ViewData["Title"] = "Tài khoản";
+    var studentLabels = ViewBag.StudentLabels as Dictionary<int, string> ?? new Dictionary<int, string>();
+    var instructorLabels = ViewBag.InstructorLabels as Dictionary<int, string> ?? new Dictionary<int, string>();
+}
+<div class="page-heading">
+    <div><h1 class="h3 mb-1">Quản lý tài khoản người dùng</h1><p class="text-secondary mb-0">Tạo, sửa vai trò, đặt lại mật khẩu và xóa tài khoản.</p></div>
+    <a class="btn btn-primary" asp-action="CreateUser">+ Tạo tài khoản</a>
+</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light"><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Hồ sơ liên kết</th><th class="text-end">Thao tác</th></tr></thead>
+            <tbody>
+            @foreach (var user in Model)
+            {
+                var linkedProfile = user.StudentId is int studentId
+                    ? studentLabels.GetValueOrDefault(studentId, $"Sinh viên #{studentId}")
+                    : user.InstructorId is int instructorId
+                        ? instructorLabels.GetValueOrDefault(instructorId, $"Giảng viên #{instructorId}")
+                        : "—";
+                <tr>
+                    <td class="fw-semibold">@user.DisplayName</td>
+                    <td>@user.Email</td>
+                    <td><span class="badge text-bg-primary">@user.Role</span></td>
+                    <td>@linkedProfile</td>
+                    <td class="text-end">
+                        <a class="btn btn-outline-primary" asp-action="EditUser" asp-route-id="@user.Id">Sửa</a>
+                        <a class="btn btn-outline-secondary" asp-action="ResetPassword" asp-route-id="@user.Id">Đặt lại mật khẩu</a>
+                        @if (user.Role != AccountRole.Admin)
+                        {
+                            <form asp-action="DeleteUser" asp-route-id="@user.Id" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa tài khoản này?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-outline-danger">Xóa</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="5" class="py-4 text-center text-secondary">Chưa có tài khoản.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

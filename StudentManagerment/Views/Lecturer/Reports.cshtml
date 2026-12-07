@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Báo cáo";
+    var rows = ViewBag.ReportRows as IEnumerable<dynamic> ?? [];
+}
+<div class="page-heading"><div><h1 class="h3 mb-1">Báo cáo kết quả giảng dạy</h1><p class="text-secondary mb-0">Tổng hợp sinh viên, bài tập và bài đã chấm theo khóa học.</p></div></div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Mã khóa học</th><th>Tên khóa học</th><th>Sinh viên</th><th>Bài tập</th><th>Bài đã chấm</th></tr></thead>
+            <tbody>
+            @foreach (var row in rows)
+            {
+                <tr><td class="fw-semibold">@row.CourseCode</td><td>@row.Name</td><td>@row.StudentCount</td><td>@row.AssignmentCount</td><td>@row.GradedCount</td></tr>
+            }
+            @if (!rows.Any())
+            {
+                <tr><td colspan="5" class="py-4 text-center text-secondary">Chưa có dữ liệu báo cáo.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

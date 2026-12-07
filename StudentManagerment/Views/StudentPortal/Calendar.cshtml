@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Lịch học";
+    var items = ViewBag.CalendarItems as IEnumerable<dynamic> ?? [];
+}
+<div class="page-heading"><div><h1 class="h3 mb-1">Lịch học & kiểm tra</h1><p class="text-secondary mb-0">Các hạn nộp bài tập trong khóa học đã đăng ký.</p></div></div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Ngày</th><th>Bài tập</th><th>Khóa học</th></tr></thead>
+            <tbody>
+            @foreach (var item in items)
+            {
+                <tr><td>@item.DueDate.ToString("dd/MM/yyyy")</td><td class="fw-semibold">@item.Title</td><td>@item.CourseName</td></tr>
+            }
+            @if (!items.Any())
+            {
+                <tr><td colspan="3" class="py-4 text-center text-secondary">Chưa có lịch bài tập.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

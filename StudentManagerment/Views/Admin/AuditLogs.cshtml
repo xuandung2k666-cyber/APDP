@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Nhật ký kiểm toán";
+    var rows = ViewBag.AuditRows as List<string> ?? [];
+}
+<div class="page-heading">
+    <div><h1 class="h3 mb-1">Nhật ký kiểm toán</h1><p class="text-secondary mb-0">Theo dõi các hoạt động quản trị quan trọng.</p></div>
+</div>
+<div class="table-card p-3">
+    @if (rows.Count == 0)
+    {
+        <p class="text-secondary mb-0">Chưa có nhật ký kiểm toán.</p>
+    }
+    else
+    {
+        <ul class="mb-0">
+            @foreach (var row in rows)
+            {
+                <li>@row</li>
+            }
+        </ul>
+    }
+</div>

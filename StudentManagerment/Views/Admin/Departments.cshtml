@@ -1,0 +1,54 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Khoa / Lớp học";
+    var rows = ViewBag.DepartmentRows as IEnumerable<dynamic> ?? [];
+    var instructors = ViewBag.Instructors as IReadOnlyList<SelectListItem> ?? [];
+}
+<div class="page-heading">
+    <div>
+        <h1 class="h3 mb-1">Khoa / Lớp học</h1>
+        <p class="text-secondary mb-0">Phân công giảng viên phụ trách, phân chia sinh viên theo lớp học và quản lý sĩ số.</p>
+    </div>
+    <a class="btn btn-primary" asp-controller="Courses" asp-action="Create">+ Thêm lớp học</a>
+</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Mã lớp</th><th>Tên lớp học</th><th>Phân công giảng viên</th><th>Sinh viên</th><th>Sĩ số</th><th class="text-end">Thao tác</th></tr></thead>
+            <tbody>
+            @foreach (var row in rows)
+            {
+                string currentInstructorId = Convert.ToString(row.InstructorId) ?? string.Empty;
+                <tr>
+                    <td class="fw-semibold">@row.CourseCode</td>
+                    <td>@row.Name</td>
+                    <td>
+                        <form asp-controller="Courses" asp-action="AssignInstructor" method="post" class="d-flex align-items-center gap-2">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="courseId" value="@row.Id" />
+                            <input type="hidden" name="returnUrl" value="/Admin/Departments" />
+                            <select name="instructorId" class="form-select form-select-sm" style="min-width: 220px;" aria-label="Chọn giảng viên cho @row.CourseCode">
+                                @foreach (var item in instructors)
+                                {
+                                    <option value="@item.Value" selected="@(item.Value == currentInstructorId ? "selected" : null)">@item.Text</option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary text-nowrap">Lưu GV</button>
+                        </form>
+                    </td>
+                    <td>@row.StudentCount</td>
+                    <td>@row.StudentCount / @row.Capacity</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-secondary" asp-controller="Courses" asp-action="Edit" asp-route-id="@row.Id">Sửa</a>
+                        <a class="btn btn-sm btn-outline-primary" asp-controller="Enrollments" asp-action="Index">Phân sinh viên</a>
+                    </td>
+                </tr>
+            }
+            @if (!rows.Any())
+            {
+                <tr><td colspan="6" class="py-4 text-center text-secondary">Chưa có lớp học.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

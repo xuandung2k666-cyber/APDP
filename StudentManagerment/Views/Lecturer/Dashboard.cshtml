@@ -1,0 +1,73 @@
+@{
+    ViewData["Title"] = "Bảng điều khiển";
+    var ownedCourses = ViewBag.OwnedCourses as IReadOnlyList<CourseListItemViewModel> ?? [];
+    var upcoming = ViewBag.UpcomingAssignments as IReadOnlyList<LecturerAssignmentViewModel> ?? [];
+    var instructorName = ViewBag.InstructorName as string ?? User.Identity?.Name ?? "Giảng viên";
+    var instructorEmail = ViewBag.InstructorEmail as string ?? string.Empty;
+}
+<div class="page-heading">
+    <div>
+        <h1 class="h3 mb-1">Dashboard giảng viên</h1>
+        <p class="text-secondary mb-0">
+            @instructorName@(!string.IsNullOrWhiteSpace(instructorEmail) ? $" ({instructorEmail})" : "") — Tổng quan khóa học, sinh viên và bài tập do bạn phụ trách.
+        </p>
+    </div>
+</div>
+<div class="metric-grid">
+    <article class="metric-card"><div><span class="metric-label">Khóa học</span><strong class="metric-value">@ViewBag.CourseCount</strong><small>Đang phụ trách</small></div></article>
+    <article class="metric-card"><div><span class="metric-label">Sinh viên</span><strong class="metric-value">@ViewBag.StudentCount</strong><small>Đã đăng ký</small></div></article>
+    <article class="metric-card"><div><span class="metric-label">Bài tập</span><strong class="metric-value">@ViewBag.AssignmentCount</strong><small>Đã giao</small></div></article>
+    <article class="metric-card"><div><span class="metric-label">Bài nộp</span><strong class="metric-value">@ViewBag.SubmissionCount</strong><small>Tin nhắn chưa đọc: @ViewBag.UnreadMessageCount</small></div></article>
+</div>
+<div class="d-flex flex-wrap gap-2 my-4">
+    <a class="btn btn-primary" asp-controller="Courses" asp-action="Index">Khóa học của tôi</a>
+    <a class="btn btn-outline-primary" asp-action="CreateAssignment">Giao bài tập</a>
+    <a class="btn btn-outline-secondary" asp-controller="Students" asp-action="Index">Xem sinh viên</a>
+</div>
+<div class="table-card mb-4">
+    <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+        <h2 class="h5 mb-0">Khóa học đang phụ trách</h2>
+        <a class="btn btn-sm btn-outline-primary" asp-controller="Courses" asp-action="Index">Xem tất cả</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Mã khóa học</th><th>Tên khóa học</th><th>Sĩ số</th><th class="text-end">Thao tác</th></tr></thead>
+            <tbody>
+            @foreach (var course in ownedCourses)
+            {
+                <tr>
+                    <td class="fw-semibold">@course.CourseCode</td>
+                    <td>@course.Name</td>
+                    <td>@course.Enrolled / @course.Capacity</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" asp-controller="Courses" asp-action="Edit" asp-route-id="@course.Id">Cập nhật</a>
+                        <a class="btn btn-sm btn-primary" asp-action="CreateAssignment" asp-route-courseId="@course.Id">Giao bài tập</a>
+                    </td>
+                </tr>
+            }
+            @if (ownedCourses.Count == 0)
+            {
+                <tr><td colspan="4" class="py-4 text-center text-secondary">Bạn chưa được phân công phụ trách khóa học nào.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="table-card">
+    <div class="p-3 border-bottom"><h2 class="h5 mb-0">Bài tập sắp đến hạn</h2></div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Bài tập</th><th>Khóa học</th><th>Hạn nộp</th><th>Bài nộp</th></tr></thead>
+            <tbody>
+            @foreach (var item in upcoming)
+            {
+                <tr><td class="fw-semibold">@item.Title</td><td>@item.CourseName</td><td>@item.DueDate.ToString("dd/MM/yyyy")</td><td>@item.SubmissionCount</td></tr>
+            }
+            @if (upcoming.Count == 0)
+            {
+                <tr><td colspan="4" class="py-4 text-center text-secondary">Không có bài tập sắp đến hạn.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

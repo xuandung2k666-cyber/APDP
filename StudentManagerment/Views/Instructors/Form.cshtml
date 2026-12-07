@@ -1,0 +1,17 @@
+@model InstructorFormViewModel
+@{
+    var isEdit = Model.Id != 0;
+    ViewData["Title"] = isEdit ? "Cập nhật giảng viên" : "Thêm giảng viên";
+}
+<div class="page-heading"><div><h1 class="h3 mb-1">@(isEdit ? "Cập nhật giảng viên" : "Thêm giảng viên")</h1><p class="text-secondary mb-0">Nhập thông tin liên hệ và khoa/bộ môn.</p></div></div>
+<div class="form-card">
+    <form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="mb-3"></div>
+        <div class="mb-3"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName"></span></div>
+        <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email"></span></div>
+        <div class="mb-4"><label asp-for="Department" class="form-label"></label><input asp-for="Department" class="form-control" /><span asp-validation-for="Department"></span></div>
+        <button type="submit" class="btn btn-primary">@(isEdit ? "Lưu thay đổi" : "Thêm giảng viên")</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+    </form>
+</div>

@@ -1,0 +1,14 @@
+@model StudentManagerment.Models.Instructor
+@{
+    ViewData["Title"] = "Xóa giảng viên";
+}
+<div class="form-card">
+    <h1 class="h3">Xóa giảng viên</h1>
+    <p>Bạn có chắc muốn xóa giảng viên <strong>@Model.FullName</strong>?</p>
+    <p class="text-secondary">Giảng viên đang phụ trách khóa học sẽ không thể xóa.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn btn-danger">Xóa giảng viên</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+    </form>
+</div>

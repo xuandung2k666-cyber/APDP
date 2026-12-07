@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>@ViewData["Title"] - EduCore</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <section class="auth-showcase">
+            <a class="brand auth-brand" asp-controller="Account" asp-action="Login">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span class="brand-copy"><strong>EDUCORE</strong><small>QUẢN LÝ ĐÀO TẠO</small></span>
+            </a>
+            <div class="auth-showcase-content">
+                <span class="auth-kicker">NỀN TẢNG QUẢN LÝ GIÁO DỤC</span>
+                <h1>Quản lý đào tạo<br />một cách hiệu quả.</h1>
+                <p>Một không gian tập trung cho sinh viên, giảng viên và các chương trình học.</p>
+                <div class="auth-showcase-stat"><span class="auth-stat-mark">✓</span><span>Đơn giản, rõ ràng và bảo mật</span></div>
+            </div>
+            <span class="auth-showcase-footer">© @DateTime.Today.Year EduCore</span>
+        </section>
+        <section class="auth-form-panel">
+            @if (TempData["Success"] is string success)
+            {
+                <div class="alert alert-success app-alert" role="alert">@success</div>
+            }
+            @RenderBody()
+        </section>
+    </main>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

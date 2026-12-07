@@ -1,0 +1,31 @@
+@model GradePageViewModel
+@{
+    ViewData["Title"] = "Bảng điểm";
+}
+<div class="page-heading">
+    <div><h1 class="h3 mb-1">Bảng điểm</h1><p class="text-secondary mb-0">Theo dõi điểm giữa kỳ và cuối kỳ do giảng viên quản lý.</p></div>
+</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light"><tr><th>Mã SV</th><th>Sinh viên</th><th>Khóa học</th><th>Giữa kỳ</th><th>Cuối kỳ</th><th>Điểm TB</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr>
+                    <td class="fw-semibold">@row.StudentCode</td>
+                    <td>@row.StudentName</td>
+                    <td>@row.CourseCode - @row.CourseName</td>
+                    <td>@row.MidtermScore.ToString("0.0")</td>
+                    <td>@row.FinalScore.ToString("0.0")</td>
+                    <td class="fw-semibold">@row.AverageScore.ToString("0.00")</td>
+                </tr>
+            }
+            @if (Model.Rows.Count == 0)
+            {
+                <tr><td colspan="6" class="py-4 text-center text-secondary">Chưa có sinh viên tham gia khóa học.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

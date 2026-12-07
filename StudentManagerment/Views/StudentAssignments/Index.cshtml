@@ -1,0 +1,57 @@
+@model IReadOnlyList<StudentAssignmentViewModel>
+@{
+    ViewData["Title"] = "Bài tập";
+}
+<div class="page-heading">
+    <div><h1 class="h3 mb-1">Bài tập của tôi</h1><p class="text-secondary mb-0">Xem bài tập trong khóa học đã đăng ký, làm bài và nộp lại trước hạn.</p></div>
+</div>
+@if (Model.Count == 0)
+{
+    <div class="table-card p-4 text-center text-secondary">Chưa có bài tập trong khóa học của bạn.</div>
+}
+else
+{
+    <div class="d-flex flex-column gap-3">
+        @foreach (var item in Model)
+        {
+            var isLate = item.DueDate.Date < DateTime.Today;
+            <article class="form-card">
+                <div class="d-flex justify-content-between gap-3">
+                    <div>
+                        <h2 class="h5 mb-1">@item.Title</h2>
+                        <p class="text-secondary mb-2">@item.CourseCode - @item.CourseName</p>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge @(isLate ? "text-bg-danger" : "text-bg-warning")">Hạn nộp: @item.DueDate.ToString("dd/MM/yyyy")</span>
+                        @if (item.Score.HasValue)
+                        {
+                            <div class="mt-2 fw-semibold text-success">Điểm: @item.Score.Value.ToString("0.0") / @item.MaxScore</div>
+                        }
+                    </div>
+                </div>
+                <p>@item.Description</p>
+                @if (item.SubmittedAt.HasValue)
+                {
+                    <p class="small text-secondary mb-2">
+                        Đã nộp lúc @item.SubmittedAt.Value.ToString("dd/MM/yyyy HH:mm")
+                    </p>
+                }
+                @if (!string.IsNullOrWhiteSpace(item.Feedback))
+                {
+                    <div class="alert alert-info py-2"><strong>Nhận xét:</strong> @item.Feedback</div>
+                }
+                <form asp-action="Submit" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="assignmentId" value="@item.AssignmentId" />
+                    <label class="form-label" for="content-@item.AssignmentId">Nội dung bài làm</label>
+                    <textarea id="content-@item.AssignmentId" name="content" class="form-control" rows="5" required @(isLate ? "disabled" : null)>@item.SubmissionContent</textarea>
+                    <div class="mt-3 text-end">
+                        <button type="submit" class="btn @(item.SubmittedAt.HasValue ? "btn-outline-primary" : "btn-primary")" @(isLate ? "disabled" : null)>
+                            @(item.SubmittedAt.HasValue ? "Cập nhật bài nộp" : "Nộp bài")
+                        </button>
+                    </div>
+                </form>
+            </article>
+        }
+    </div>
+}

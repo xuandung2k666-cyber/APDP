@@ -1,0 +1,93 @@
+@model SchoolDashboardViewModel
+@{
+    ViewData["Title"] = "Tổng quan";
+    var enrolledPercent = Model.StudentCount == 0
+        ? 0
+        : (int)Math.Round(Model.EnrollmentCount * 100d / Model.StudentCount);
+    var notEnrolledPercent = 100 - enrolledPercent;
+}
+
+<div class="dashboard-page">
+    <div class="dashboard-heading">
+        <div>
+            <h1>Tổng quan hệ thống</h1>
+            <p>Chào mừng trở lại! Đây là tình hình đào tạo hiện tại.</p>
+        </div>
+        <button type="button" class="period-button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 9.5h17"/></svg>
+            Academic Year 2024-25
+        </button>
+    </div>
+
+    <div class="metric-grid">
+        <article class="metric-card">
+            <div><span class="metric-label">Tổng sinh viên</span><strong class="metric-value">@Model.StudentCount.ToString("N0")</strong><small>Dữ liệu hiện tại</small></div>
+            <span class="metric-icon metric-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5v-1.25a5.5 5.5 0 0 1 11 0v1.25zM16 8h5m-2.5-2.5v5"/></svg></span>
+        </article>
+        <article class="metric-card">
+            <div><span class="metric-label">Tổng giảng viên</span><strong class="metric-value">@Model.InstructorCount.ToString("N0")</strong><small>Đang quản lý</small></div>
+            <span class="metric-icon metric-green" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5v-1.25a5.5 5.5 0 0 1 11 0v1.25zM17 6.5v7m-3.5-3.5h7"/></svg></span>
+        </article>
+        <article class="metric-card">
+            <div><span class="metric-label">Khóa học đang mở</span><strong class="metric-value">@Model.CourseCount.ToString("N0")</strong><small>Tất cả khóa học</small></div>
+            <span class="metric-icon metric-purple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 4.5h11a3 3 0 0 1 3 3v12h-11a3 3 0 0 1-3-3z"/><path d="M7.5 7.5h7m-7 4h7m-7 4h4"/></svg></span>
+        </article>
+        <article class="metric-card">
+            <div><span class="metric-label">Tỷ lệ ghi danh</span><strong class="metric-value">@enrolledPercent.ToString("0")%</strong><small>Sinh viên đã ghi danh</small></div>
+            <span class="metric-icon metric-orange" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-7"/></svg></span>
+        </article>
+    </div>
+
+    <div class="dashboard-grid">
+        <article class="dashboard-panel exam-panel">
+            <div class="panel-heading"><div><h2>Term-wise Examination Results</h2><p>Average scores across different subjects</p></div></div>
+            <div class="bar-chart" role="img" aria-label="Kết quả theo học kỳ">
+                <div class="bar-y-labels"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+                <div class="bar-plot">
+                    <div class="grid-lines"><i></i><i></i><i></i><i></i></div>
+                    <div class="bar-group"><div class="bars"><b style="height:78%"></b><b style="height:88%"></b><b style="height:72%"></b></div><span>Term 1</span></div>
+                    <div class="bar-group"><div class="bars"><b style="height:88%"></b><b style="height:79%"></b><b style="height:84%"></b></div><span>Term 2</span></div>
+                    <div class="bar-group"><div class="bars"><b style="height:72%"></b><b style="height:91%"></b><b style="height:66%"></b></div><span>Term 3</span></div>
+                    <div class="bar-group"><div class="bars"><b style="height:83%"></b><b style="height:85%"></b><b style="height:78%"></b></div><span>Term 4</span></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="dashboard-panel trend-panel">
+            <div class="panel-heading"><div><h2>Attendance Trend</h2><p>Monthly attendance percentage</p></div></div>
+            <div class="line-chart" role="img" aria-label="Xu hướng ghi danh">
+                <svg viewBox="0 0 520 260" preserveAspectRatio="none" aria-hidden="true">
+                    <g class="line-grid"><line x1="42" y1="20" x2="500" y2="20"/><line x1="42" y1="77" x2="500" y2="77"/><line x1="42" y1="134" x2="500" y2="134"/><line x1="42" y1="191" x2="500" y2="191"/><line x1="42" y1="248" x2="500" y2="248"/></g>
+                    <g class="line-y"><text x="0" y="25">100</text><text x="8" y="82">99</text><text x="8" y="139">98</text><text x="8" y="196">97</text><text x="8" y="253">96</text></g>
+                    <path class="line-area" d="M42 180 C85 132,116 124,153 120 C200 116,224 211,270 196 C320 181,344 92,382 106 C420 121,448 163,500 144 L500 248 L42 248Z"/>
+                    <path class="line-path" d="M42 180 C85 132,116 124,153 120 C200 116,224 211,270 196 C320 181,344 92,382 106 C420 121,448 163,500 144"/>
+                    <g class="line-dots"><circle cx="42" cy="180" r="4"/><circle cx="153" cy="120" r="4"/><circle cx="270" cy="196" r="4"/><circle cx="382" cy="106" r="4"/><circle cx="500" cy="144" r="4"/></g>
+                    <g class="line-x"><text x="42" y="260">Feb</text><text x="153" y="260">Mar</text><text x="270" y="260">Apr</text><text x="382" y="260">May</text><text x="488" y="260">Jun</text></g>
+                </svg>
+            </div>
+        </article>
+
+        <article class="dashboard-panel distribution-panel">
+            <div class="panel-heading"><div><h2>Enrollment Distribution</h2><p>Current student registration status</p></div></div>
+            <div class="donut-row">
+                <div class="donut-chart" style="--enrolled:@enrolledPercent%">
+                    <div class="donut-center"><strong>@enrolledPercent%</strong><span>Đã ghi danh</span></div>
+                </div>
+                <div class="donut-legend">
+                    <span><i class="legend-green"></i><b>@enrolledPercent%</b> Đã ghi danh</span>
+                    <span><i class="legend-blue"></i><b>@notEnrolledPercent%</b> Chưa ghi danh</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="dashboard-panel activity-panel">
+            <div class="panel-heading"><div><h2>Recent Activity</h2><p>Latest updates and actions</p></div></div>
+            <div class="activity-list">
+                <a asp-controller="Students" asp-action="Index"><i class="activity-dot dot-blue"></i><div><strong>Student records updated</strong><small>@Model.StudentCount students in the system</small></div><span>records</span></a>
+                <a asp-controller="Courses" asp-action="Index"><i class="activity-dot dot-purple"></i><div><strong>Courses are available</strong><small>@Model.CourseCount active classes</small></div><span>courses</span></a>
+                <a asp-controller="Instructors" asp-action="Index"><i class="activity-dot dot-green"></i><div><strong>Teachers assigned</strong><small>@Model.InstructorCount teacher profiles</small></div><span>staff</span></a>
+                <a asp-controller="Enrollments" asp-action="Index"><i class="activity-dot dot-orange"></i><div><strong>Enrollment status reviewed</strong><small>@Model.EnrollmentCount students enrolled</small></div><span>enrollment</span></a>
+            </div>
+        </article>
+    </div>
+</div>

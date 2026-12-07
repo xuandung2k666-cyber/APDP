@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Tài liệu OpenAPI";
+}
+<div class="page-heading">
+    <div><h1 class="h3 mb-1">Tài liệu OpenAPI</h1><p class="text-secondary mb-0">Các API quản trị và xác thực hiện có.</p></div>
+</div>
+<div class="table-card p-3">
+    <h2 class="h6">Xác thực</h2>
+    <p><code>POST /api/auth/login</code> - Đăng nhập và nhận JWT.</p>
+    <p><code>POST /api/auth/register</code> - Đăng ký tài khoản sinh viên.</p>
+    <p><code>GET /api/auth/me</code> - Thông tin tài khoản hiện tại.</p>
+    <p><code>POST /api/auth/change-password</code> - Đổi mật khẩu.</p>
+    <hr />
+    <h2 class="h6">Quản trị ghi danh</h2>
+    <p><code>GET /api/admin/enrollments</code> - Danh sách ghi danh.</p>
+    <p><code>POST /api/admin/enrollments</code> - Cập nhật khóa học cho sinh viên.</p>
+</div>

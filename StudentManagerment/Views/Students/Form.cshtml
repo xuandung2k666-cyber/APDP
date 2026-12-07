@@ -1,0 +1,23 @@
+@model StudentFormViewModel
+@{
+    var isEdit = Model.Id != 0;
+    ViewData["Title"] = isEdit ? "Cập nhật sinh viên" : "Thêm sinh viên";
+}
+<div class="page-heading"><div><h1 class="h3 mb-1">@(isEdit ? "Cập nhật sinh viên" : "Thêm sinh viên")</h1><p class="text-secondary mb-0">Nhập thông tin hồ sơ và khóa học.</p></div></div>
+<div class="form-card">
+    <form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="mb-3"></div>
+        <div class="mb-3"><label asp-for="StudentCode" class="form-label"></label><input asp-for="StudentCode" class="form-control" /><span asp-validation-for="StudentCode"></span></div>
+        <div class="mb-3"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName"></span></div>
+        <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email"></span></div>
+        <div class="mb-3"><label asp-for="DateOfBirth" class="form-label"></label><input asp-for="DateOfBirth" type="date" class="form-control" /><span asp-validation-for="DateOfBirth"></span></div>
+        <div class="mb-4">
+            <label asp-for="CourseId" class="form-label"></label>
+            <select asp-for="CourseId" asp-items="Model.Courses" class="form-select"><option value="">Chưa đăng ký</option></select>
+            <span asp-validation-for="CourseId"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">@(isEdit ? "Lưu thay đổi" : "Thêm sinh viên")</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+    </form>
+</div>

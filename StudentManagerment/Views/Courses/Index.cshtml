@@ -1,0 +1,126 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model IEnumerable<CourseListItemViewModel>
+@{
+    ViewData["Title"] = "Khóa học";
+    var isAdmin = User.IsInRole("Admin");
+    var isStudent = User.IsInRole("Student");
+    var isLecturer = User.IsInRole("Lecturer") || User.IsInRole("Instructor") || User.IsInRole("Teacher");
+    var allCourses = ViewBag.AllCourses as IReadOnlyList<SelectListItem> ?? [];
+    var allInstructors = ViewBag.AllInstructors as IReadOnlyList<SelectListItem> ?? [];
+}
+
+<div class="page-heading">
+    <div>
+        <h1 class="h3 mb-1">Khóa học</h1>
+        <p class="text-secondary mb-0">
+            @(isStudent
+                ? "Xem và tham gia các khóa học có sẵn."
+                : isAdmin
+                    ? "Quản lý lớp học, phân công giảng viên phụ trách và sĩ số."
+                    : "Các khóa học do bạn phụ trách.")
+        </p>
+    </div>
+    @if (isAdmin)
+    {
+        <a class="btn btn-primary" asp-action="Create">+ Thêm khóa học</a>
+    }
+</div>
+
+@if (isAdmin && allCourses.Count > 0 && allInstructors.Count > 0)
+{
+    <div class="form-card form-card-wide mb-4">
+        <div class="mb-3">
+            <h2 class="h6 mb-1">Phân công giảng viên vào khóa học</h2>
+            <p class="text-secondary small mb-0">Chọn khóa học và giảng viên phụ trách để hiển thị ngay trên trang giảng viên.</p>
+        </div>
+        <form asp-action="AssignInstructor" method="post">
+            @Html.AntiForgeryToken()
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label" for="assignCourseId">Khóa học</label>
+                    <select id="assignCourseId" name="courseId" class="form-select" asp-items="allCourses" required>
+                        <option value="">-- Chọn khóa học --</option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label" for="assignInstructorId">Giảng viên</label>
+                    <select id="assignInstructorId" name="instructorId" class="form-select" asp-items="allInstructors" required>
+                        <option value="">-- Chọn giảng viên --</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Phân công</button>
+                </div>
+            </div>
+        </form>
+    </div>
+}
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light"><tr><th>Mã khóa học</th><th>Tên khóa học</th><th>Giảng viên</th><th>Sĩ số</th>@if (isAdmin || isStudent || isLecturer) { <th class="text-end">Thao tác</th> }</tr></thead>
+            <tbody>
+            @foreach (var course in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@course.CourseCode</td>
+                    <td>@course.Name</td>
+                    <td>
+                        <div>@course.InstructorName</div>
+                        @if (!string.IsNullOrWhiteSpace(course.InstructorEmail))
+                        {
+                            <div class="text-secondary small">@course.InstructorEmail</div>
+                        }
+                    </td>
+                    <td>@course.Enrolled / @course.Capacity</td>
+                    @if (isAdmin)
+                    {
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@course.Id">Sửa / Đổi GV</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@course.Id">Xóa</a>
+                        </td>
+                    }
+                    else if (isStudent)
+                    {
+                        <td class="text-end text-nowrap">
+                            @if (course.IsJoined)
+                            {
+                                <form asp-action="Leave" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@course.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Rời khóa học</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-action="Join" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@course.Id" />
+                                    <button type="submit" class="btn btn-sm btn-primary" @(course.Enrolled >= course.Capacity ? "disabled" : null)>Tham gia</button>
+                                </form>
+                            }
+                        </td>
+                    }
+                    else if (isLecturer)
+                    {
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@course.Id">Cập nhật</a>
+                            <a class="btn btn-sm btn-outline-secondary" asp-controller="Students" asp-action="Index">Sinh viên đăng ký</a>
+                            <a class="btn btn-sm btn-outline-primary" asp-controller="Lecturer" asp-action="CreateAssignment" asp-route-courseId="@course.Id">Giao bài tập</a>
+                        </td>
+                    }
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="@(isAdmin || isStudent || isLecturer ? 5 : 4)" class="py-4 text-center text-secondary">
+                        @(isLecturer ? "Bạn chưa được phân công phụ trách khóa học nào." : "Chưa có khóa học.")
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

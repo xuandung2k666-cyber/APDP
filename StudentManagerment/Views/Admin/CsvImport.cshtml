@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Nhập CSV";
+}
+<div class="page-heading">
+    <div><h1 class="h3 mb-1">Nhập và xuất CSV</h1><p class="text-secondary mb-0">Nhập dữ liệu theo mẫu hiện có hoặc tải xuống tệp CSV.</p></div>
+</div>
+<div class="form-card mb-4">
+    <form asp-action="CsvImport" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Loại dữ liệu</label>
+                <select name="type" class="form-select">
+                    <option value="students">Sinh viên</option>
+                    <option value="courses">Khóa học</option>
+                    <option value="instructors">Giảng viên</option>
+                </select>
+            </div>
+            <div class="col-md-6"><label class="form-label">Tệp CSV</label><input name="file" type="file" accept=".csv,text/csv" class="form-control" /></div>
+            <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Nhập CSV</button></div>
+        </div>
+    </form>
+</div>
+<div class="table-card p-3">
+    <h2 class="h6">Tải dữ liệu hiện tại</h2>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        <a class="btn btn-outline-primary" asp-action="ExportCsv" asp-route-type="students">Sinh viên</a>
+        <a class="btn btn-outline-primary" asp-action="ExportCsv" asp-route-type="courses">Khóa học</a>
+        <a class="btn btn-outline-primary" asp-action="ExportCsv" asp-route-type="instructors">Giảng viên</a>
+        <a class="btn btn-outline-primary" asp-action="ExportCsv" asp-route-type="users">Tài khoản</a>
+        <a class="btn btn-outline-primary" asp-action="ExportCsv" asp-route-type="grades">Bảng điểm</a>
+    </div>
+</div>
